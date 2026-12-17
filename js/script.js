@@ -3,6 +3,23 @@ const youbi = ["日","月","火","水","木","金","土"];
 var secondSound = new Audio('./sound/SoundOfSecondHand.mp3');
 var secondsundflag = false; var stopdate = null;
 
+// 秒針の表示・非表示を切り替え、設定を保存する
+function applySecondHandState(isHidden) {
+ document.body.classList.toggle("hide-sec", isHidden);
+ const btn = document.getElementById("toggleSecBtn");
+ if (btn) {
+  btn.textContent = isHidden ? "秒針: 非表示" : "秒針: 表示";
+ }
+}
+
+function toggleSecondHand() {
+ const nextHidden = !document.body.classList.contains("hide-sec");
+ applySecondHandState(nextHidden);
+ try {
+  localStorage.setItem("hideSecondHand", nextHidden ? "1" : "0");
+ } catch (e) {}
+}
+
 // 時計表示と秒針音を、実際の秒の境界に合わせて更新する
 function clockTick(){
  const now=new Date(), yea=now.getFullYear(), mon=now.getMonth()+1, da=now.getDate(), h=now.getHours(),m=now.getMinutes(),s=now.getSeconds();
@@ -18,6 +35,10 @@ function clockTick(){
  const delay=1000-now.getMilliseconds();
  setTimeout(clockTick,delay);
 }
+
+try {
+ applySecondHandState(localStorage.getItem("hideSecondHand") === "1");
+} catch (e) {}
 clockTick();
 function openTimerDialog(){const d=document.getElementById('timerDialog');if(d.showModal)d.showModal();else {const v=prompt('タイマー時間（分）', '25');if(v&&Number(v)>0)pomodoro(Number(v));}}
 document.getElementById('timerForm').addEventListener('submit',e=>{e.preventDefault();const v=Number(document.getElementById('timerMinutes').value);if(v>0){document.getElementById('timerDialog').close();pomodoro(v);requestWakeLock();}});

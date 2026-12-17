@@ -15,6 +15,7 @@ body { min-height:100dvh; padding:8px; font-family:sans-serif; overflow-x:hidden
 .clock_min,.clock_sec,.start,.stop {width:.5%;height:47%;margin-left:-.25%;}
 .clock_min {background:var(--needle-color);}.clock_sec {background:red;width:.25%;margin-left:-.125%;}
 .start {background:#d9d9d9;width:.25%;}.stop {background:#56b7fd;width:.6%;}
+body.hide-sec .clock_sec {display:none;}
 #time,#endtime {position:absolute;left:50%;transform:translate(-50%,-50%);margin:0;text-align:center;white-space:nowrap;max-width:90%;font-size:clamp(10px,3.8cqw,35px);}
 #time {top:62%;}#endtime {top:70%;font-size:clamp(10px,2.8cqw,25px);}
 .calendar-wrap {flex:0 1 auto;min-width:0;max-width:100%;}#calendar {display:flex;gap:clamp(4px,1vw,12px);flex-wrap:wrap;justify-content:center;align-items:flex-start;width:100%;}
@@ -41,15 +42,18 @@ dialog::backdrop {background:#0008;}#timerForm {display:grid;gap:16px;}#timerMin
  .calendar-wrap {width:min(38vw,520px);max-width:38vw;flex:0 1 38vw;}
  #calendar section {flex:1 1 100%;max-width:none;}
 }
-/* Narrow landscape phones: calendar compact; never allow the clock to exceed usable height. */
-@media (orientation:landscape) and (max-height:500px) {
- body {padding:4px;}
- .layout {min-height:0;}
- .clock {width:min(48dvh,45vw,calc(100dvh - 90px));}
- .calendar-wrap {width:min(44vw,460px);max-width:44vw;}
- #calendar section {margin:2px 0;}
- h1 {font-size:clamp(12px,2.4vh,16px)!important;margin:2px 0!important;}
- td {padding:1px!important;font-size:clamp(10px,2.3vh,14px);}
- .controls {gap:4px;padding:4px;}
- button {font-size:13px;padding:5px 7px;}
+/* Standby-like landscape layout for phones: big clock on the left, current month on the right. */
+@media (orientation:landscape) and (max-height:540px) {
+ html,body {height:100dvh;min-height:100dvh;overflow:hidden;}
+ body {padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));gap:4px;}
+ .layout {flex:1 1 auto;min-height:0;width:100%;flex-direction:row;align-items:center;justify-content:space-evenly;gap:clamp(10px,3vw,28px);}
+ .clock {width:min(calc(100dvh - 54px),50vw);max-width:none;height:auto;flex:0 0 auto;}
+ .calendar-wrap {flex:1 1 auto;width:auto;max-width:44vw;max-height:calc(100dvh - 54px);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+ #calendar {flex-wrap:nowrap;width:100%;}
+ #calendar section:nth-child(n+2) {display:none;}
+ #calendar section {flex:1 1 100%;max-width:none;margin:0;}
+ h1 {font-size:clamp(13px,3.2vh,18px)!important;margin:0 0 2px!important;}
+ td {padding:clamp(1px,0.5vh,4px)!important;font-size:clamp(10px,2.7vh,15px);}
+ .controls {gap:6px;padding:2px 4px;flex-wrap:nowrap;}
+ button {font-size:clamp(11px,2.6vh,14px);padding:4px 8px;white-space:nowrap;}
 }
